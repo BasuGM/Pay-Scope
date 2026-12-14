@@ -6,6 +6,7 @@
 ![TypeScript 5](https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&logoColor=white)
 ![Tailwind CSS 4](https://img.shields.io/badge/Tailwind_CSS-4-0F766E?logo=tailwindcss&logoColor=white)
 ![Apache ECharts 6](https://img.shields.io/badge/Apache_ECharts-6-A91B60?logo=apacheecharts&logoColor=white)
+[![Next.js CI](https://github.com/BasuGM/Pay-Scope/actions/workflows/nextjs.yml/badge.svg)](https://github.com/BasuGM/Pay-Scope/actions/workflows/nextjs.yml)
 
 **Your salary is more than a number.** PayScope is a set of compensation tools for a resident salaried person in India. The working calculation is the page.
 
@@ -30,16 +31,19 @@ Open [PayScope in development](http://127.0.0.1:3000). Build the static site and
 
 ```sh
 npm run build
-python3 -m http.server 8080 --directory out
+npm run serve
 ```
 
 Open [the static preview](http://127.0.0.1:8080/). The build writes the site to `out/`. Use a static host with directory indexes for the trailing-slash routes. Charts and fonts are bundled. `next start` is not used for the exported site.
 
-Set `NEXT_PUBLIC_BASE_PATH` when the site is served from a subpath. The value is read at build time and is not hardcoded to a repository name.
+Set `NEXT_PUBLIC_BASE_PATH` on both the build and the preview when the site is served from a subpath. The value is read at build time and is not hardcoded to a repository name. Set `PAYSCOPE_PORT` to choose a different local preview port.
 
 ```sh
 NEXT_PUBLIC_BASE_PATH=/Pay-Scope npm run build
+NEXT_PUBLIC_BASE_PATH=/Pay-Scope npm run serve
 ```
+
+Open [the project-site preview](http://127.0.0.1:8080/Pay-Scope/). For an origin-root export, omit the variable from both commands.
 
 ## Screens
 
@@ -267,4 +271,10 @@ npx playwright install chromium
 npm run test:e2e
 ```
 
-Playwright loads the built site and checks the home page and each workspace route.
+Playwright serves only `out/` on loopback and checks the home page and each workspace route. Pass the same `NEXT_PUBLIC_BASE_PATH` used for the build when you want to exercise a subpath export.
+
+## GitHub Actions and Pages
+
+[Next.js CI](.github/workflows/nextjs.yml) runs lint, type checks, unit tests, the static build, and Chromium tests on pushes and pull requests to `main`. It verifies both an origin-root export and a `/Pay-Scope` project-path export.
+
+[Deploy PayScope to Pages](.github/workflows/pages.yml) builds `out/` with GitHub Pages’ configured base path and deploys it through the `github-pages` environment. It runs on pushes to `main` and can also be run manually from that branch. The repository’s Pages source is **Settings → Pages → Build and deployment → Source → GitHub Actions**. [GitHub Pages workflow documentation](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages)

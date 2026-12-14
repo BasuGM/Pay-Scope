@@ -1,14 +1,16 @@
 import { expect, test } from "@playwright/test";
+import { sitePath } from "../src/lib/paths";
 
 const routes = ["/salary/", "/tax/", "/compare/", "/cashflow/", "/career/", "/wealth/", "/learn/"];
 
 test("sample figures and every tool route render", async ({ page }) => {
-  await page.goto("/");
+  const home = await page.goto(sitePath("/"));
+  expect(home?.ok()).toBeTruthy();
   await expect(page.getByRole("heading", { name: "Your salary is more than a number." })).toBeVisible();
   await expect(page.getByText("₹1,31,922").first()).toBeVisible();
 
   for (const path of routes) {
-    const response = await page.goto(path);
+    const response = await page.goto(sitePath(path));
     expect(response?.ok()).toBeTruthy();
     await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
   }
